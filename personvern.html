@@ -57,7 +57,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--kant);color:v
 <h2 id="om-denne-erklringen">Om denne erklæringen</h2>
 <p>Kjørr er en treningsapp. Du planlegger økter, logger sett, følger med på mål og vaner, og får medaljer underveis.</p>
 <p>Behandlingsansvarlig er John Martin Næss. Du når oss på <a href="mailto:hei@kjorr.no">hei@kjorr.no</a>.</p>
-<p>Det viktigste først: <strong>Kjørr virker uten konto. Da ligger alt bare på telefonen din, og vi ser ingenting av det.</strong> Lager du en konto, lagrer vi bare det som trengs for å logge deg inn og vise deg for venner du legger til. Treningen din blir fortsatt på telefonen.</p>
+<p>Det viktigste først: <strong>Kjørr virker uten konto. Da ligger alt bare på telefonen din, og vi ser ingenting av det.</strong> Lager du en konto, lagrer vi det som trengs for å logge deg inn, ha venner og vise poeng på tavla. Øktene dine blir fortsatt på telefonen.</p>
 <h2 id="det-som-bare-ligger-pa-telefonen-din">Det som bare ligger på telefonen din</h2>
 <p>Dette lagres i appen på telefonen og sendes aldri til oss eller andre, enten du har konto eller ikke:</p>
 <ul>
@@ -86,12 +86,24 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--kant);color:v
 <td>For å sende deg innloggingskoden. Den vises aldri for andre brukere</td>
 </tr>
 <tr>
+<td>Brukernavnet ditt</td>
+<td>For at andre med konto skal kunne søke deg opp og legge deg til</td>
+</tr>
+<tr>
 <td>Visningsnavnet ditt</td>
-<td>For å vise hvem du er for venner du legger til</td>
+<td>For å vise hvem du er for venner og for den som søker deg opp</td>
 </tr>
 <tr>
 <td>Profilbildet ditt, bare hvis du selv slår på «Del bildet med vennene mine»</td>
 <td>For å vise bildet for venner du legger til</td>
+</tr>
+<tr>
+<td>Vennekoden din, og hvem du er venn med, har sendt eller fått forespørsel fra, eller har blokkert</td>
+<td>For at du skal kunne ha venner i appen og velge hvem som ikke får kontakt</td>
+</tr>
+<tr>
+<td>Poengene dine: denne uka, forrige uke og totalt. Bare så lenge «Vær med på tavla» er på</td>
+<td>For å vise tavla for deg og vennene dine</td>
 </tr>
 <tr>
 <td>Tekniske opplysninger om innlogging, som tidspunkt og IP-adresse</td>
@@ -100,7 +112,14 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--kant);color:v
 </tbody>
 </table>
 <p>Bildet gjøres mindre på telefonen før det sendes. Slår du delingen av, eller fjerner bildet, sletter vi det på serveren.</p>
-<p>Venner og en felles tavle kommer i en senere versjon. Før det skjer, oppdaterer vi denne erklæringen med hva som deles, og hvem som ser det.</p>
+<p>Poengene regnes ut på telefonen fra treningen din. Bare de tre tallene sendes til oss, ikke øktene, øvelsene eller kiloene bak dem.</p>
+<h2 id="hvem-ser-hva">Hvem ser hva</h2>
+<ul>
+<li><strong>Vennene dine</strong> ser brukernavnet, navnet og poengene dine, og bildet hvis du deler det. Noen blir venn med deg først når en av dere har spurt og den andre har godtatt.</li>
+<li><strong>Andre med konto</strong> som søker deg opp, ser brukernavnet og navnet ditt.</li>
+<li><strong>E-postadressen din</strong> vises aldri for andre brukere.</li>
+</ul>
+<p>«Vær med på tavla» er på når du lager konto. Du kan slå den av når som helst, og da slettes poengene på serveren. Du kan også fjerne eller blokkere en venn. Rapporterer du noen, skjer det med en e-post til oss, og vi bruker den bare til å følge opp saken.</p>
 <h2 id="grunnlaget-for-behandlingen">Grunnlaget for behandlingen</h2>
 <p>Vi behandler opplysningene for å levere tjenesten du har bedt om. Grunnlaget er avtalen med deg (personvernforordningen artikkel 6 nr. 1 bokstav b).</p>
 <p>Du må være minst 13 år for å lage en konto.</p>
@@ -141,7 +160,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--kant);color:v
 <h2 id="hvor-lenge-vi-lagrer-og-sletting">Hvor lenge vi lagrer, og sletting</h2>
 <p>Vi lagrer opplysningene så lenge du har konto.</p>
 <ul>
-<li><strong>Slett kontoen i appen:</strong> Gå til Profil og velg «Slett kontoen». Da slettes kontoen, e-postadressen, navnet og bildet på serveren med en gang. Det som ligger på telefonen, blir værende.</li>
+<li><strong>Slett kontoen i appen:</strong> Gå til Profil og velg «Slett kontoen». Da slettes kontoen, e-postadressen, brukernavnet, navnet, bildet, vennene og poengene på serveren med en gang. Det som ligger på telefonen, blir værende.</li>
 <li><strong>Uten appen:</strong> Se <a href="slett-konto.html">siden for sletting av konto</a>.</li>
 <li><strong>Det som ligger på telefonen,</strong> sletter du ved å slette det i appen eller ved å fjerne appen fra telefonen.</li>
 <li><strong>Sikkerhetskopier hos leverandøren:</strong> Slettede opplysninger kan finnes i sikkerhetskopier hos Supabase en kort periode før de forsvinner helt.</li>

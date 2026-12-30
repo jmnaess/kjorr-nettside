@@ -16,8 +16,10 @@ Denne siden gjelder appen **Kjørr** fra **John Martin Næss**.
 ## Hva som slettes
 
 - Kontoen din og e-postadressen du logger inn med
-- Visningsnavnet ditt på serveren
+- Brukernavnet og visningsnavnet ditt på serveren
 - Profilbildet ditt på serveren, hvis du har delt det
+- Vennene dine, vennekoden din og hvem du har blokkert
+- Poengene dine på tavla
 
 ## Hva som blir igjen
 
@@ -28,6 +30,7 @@ Denne siden gjelder appen **Kjørr** fra **John Martin Næss**.
 ## Slette noe uten å slette kontoen
 
 - **Fjerne profilbildet fra serveren:** Profil → slå av «Del bildet med vennene mine». Bildet blir da bare på telefonen.
+- **Slette poengene:** Slå av «Vær med på tavla». Da slettes poengene på serveren.
 - **Logge ut:** Profil → «Logg ut». Kontoen består til du sletter den.
 
 Spørsmål? Skriv til [hei@kjorr.no](mailto:hei@kjorr.no).

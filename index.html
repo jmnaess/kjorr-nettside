@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14110F">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kjørr – treningsappen med en tiger som heier på deg</title>
+<meta name="description" content="Styrketrening på norsk. Velg et program, logg settene og se at du blir sterkere. Treningen din blir på telefonen.">
+<meta property="og:site_name" content="Kjørr">
+<meta property="og:title" content="Kjørr – ok, vi kjørrer på.">
+<meta property="og:description" content="Styrketrening på norsk, med en tiger som heier på deg. Treningen din blir på telefonen.">
+<meta property="og:image" content="https://kjorr.no/delingsbilde.jpg">
+<meta property="og:url" content="https://kjorr.no/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="bilder/tiger-heia.webp" as="image">
+<style>
+:root{--bg:#14110F;--kort:#221C17;--kortDempet:#2C241E;--kant:#3A3028;--tekst:#FFF4E6;--dempet:#C2B2A0;--aksent:#FF8A1F;--gull:#FFC83D;--paaAksent:#1A1208}
+:root{color-scheme:dark}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-700.woff2) format("woff2")}
+:root{--font-heading:"Barlow Condensed",Barlow,system-ui,sans-serif;--font-body:Barlow,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--tekst);font:17px/1.6 var(--font-body);overflow-x:hidden}
+a{color:var(--dempet);text-decoration:underline;text-underline-offset:2px}
+a:hover{color:var(--tekst)}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--font-heading);font-weight:700;letter-spacing:.01em;margin:0}
+strong,b{font-weight:700}
+
+/* Topplinje */
+header{display:flex;align-items:center;gap:12px;padding:20px 0}
+header a.brand{display:flex;align-items:center;gap:10px;color:var(--tekst);text-decoration:none;font-family:var(--font-heading);font-weight:700;font-size:24px;letter-spacing:.04em;text-transform:uppercase}
+header img{width:40px;height:40px;border-radius:10px}
+nav{margin-left:auto;display:flex;gap:16px;font-size:15px}
+
+/* Toppen */
+.hero{position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;padding:24px 0 8px}
+.merke{display:inline-block;border:1px solid var(--kant);color:var(--dempet);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.hero h1{font-size:clamp(52px,8vw,96px);line-height:1.04;text-transform:uppercase;margin:18px 0 18px}
+.hero h1 span{color:var(--aksent)}
+.ingress{font-size:21px;line-height:1.5;color:var(--dempet);max-width:30em;margin:0 0 24px}
+.ingress b{color:var(--tekst);font-weight:600}
+.knapp{display:inline-block;background:var(--aksent);color:var(--paaAksent);font-family:var(--font-heading);font-weight:700;font-size:20px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;padding:12px 26px;border-radius:14px}
+.knapp:hover{color:var(--paaAksent);filter:brightness(1.06)}
+.knapp-hint{display:block;margin-top:10px;font-size:14px;color:var(--dempet)}
+.tiger{position:relative;justify-self:center;width:min(100%,460px)}
+.tiger::before{content:"";position:absolute;left:8%;right:8%;top:10%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(255,138,31,.38),rgba(255,138,31,.10) 55%,transparent 70%)}
+.tiger img{position:relative;width:100%}
+.boble{position:absolute;left:-6%;top:6%;background:var(--tekst);color:var(--paaAksent);font-weight:700;font-size:17px;line-height:1.3;padding:10px 14px;border-radius:14px;max-width:12em;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.boble::after{content:"";position:absolute;right:22px;bottom:-9px;border:10px solid transparent;border-top-color:var(--tekst);border-bottom:0}
+
+/* Seksjoner */
+section{padding:56px 0 8px}
+.seksjon-tittel{font-size:clamp(34px,5vw,48px);text-transform:uppercase;line-height:1.08;margin-bottom:10px}
+.seksjon-ingress{color:var(--dempet);font-size:19px;max-width:36em;margin:0 0 28px}
+
+.steg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:steg;list-style:none;padding:0;margin:0}
+.steg li{background:var(--kort);border:1px solid var(--kant);border-radius:14px;padding:20px}
+.steg li::before{counter-increment:steg;content:counter(steg);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--aksent);color:var(--paaAksent);font-family:var(--font-heading);font-weight:700;font-size:22px;margin-bottom:12px}
+.steg h3{font-size:24px;margin-bottom:6px}
+.steg p{margin:0;color:var(--dempet)}
+
+.fliser{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.flis{background:var(--kort);border:1px solid var(--kant);border-radius:14px;padding:20px}
+.flis h3{font-size:23px;margin-bottom:6px}
+.flis p{margin:0;color:var(--dempet)}
+
+/* Medaljer */
+.medaljer{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:32px;background:var(--kort);border:1px solid var(--kant);border-radius:14px;padding:28px 28px 0;overflow:hidden}
+.medaljer img{width:260px;align-self:end}
+.medaljer h2{font-size:clamp(32px,4.5vw,44px);text-transform:uppercase;line-height:1.08;margin-bottom:10px}
+.medaljer p{color:var(--dempet);margin:0 0 18px;max-width:30em}
+.baand{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;padding:0;list-style:none}
+.baand li{width:34px;height:48px;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);border-radius:3px 3px 0 0}
+.baand li.svart{background:#1A1614;box-shadow:inset 0 0 0 2px #5A4E44}
+
+/* Personvern-kort */
+.trygg{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border:1px solid var(--kant);border-radius:14px;padding:28px}
+.trygg h2{font-size:clamp(30px,4vw,40px);text-transform:uppercase;line-height:1.08;margin-bottom:10px}
+.trygg p{margin:0;color:var(--dempet);max-width:36em}
+.trygg img{width:170px}
+
+/* Bunnen */
+.slutt{text-align:center;padding:72px 0 24px}
+.slutt h2{font-size:clamp(44px,7vw,76px);text-transform:uppercase;line-height:1.04;margin-bottom:14px}
+.slutt h2 span{color:var(--aksent)}
+.slutt p{color:var(--dempet);margin:0 0 22px}
+footer{margin-top:48px;padding:16px 0 40px;border-top:1px solid var(--kant);color:var(--dempet);font-size:14px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:8px}
+  .tiger{width:min(82%,380px);order:-1}
+  .boble{left:auto;right:-4%;top:2%;font-size:15px}
+  .boble::after{right:auto;left:22px}
+  .steg,.fliser{grid-template-columns:1fr}
+  .medaljer{grid-template-columns:1fr;padding:24px 22px 0}
+  .medaljer img{order:2;justify-self:center;width:220px}
+  .trygg{grid-template-columns:1fr}
+  .trygg img{display:none}
+}
+@media (min-width:861px) and (max-width:1000px){.fliser{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="./"><img src="icon.png" alt="">Kjørr</a>
+<nav><a href="personvern.html">Personvern</a><a href="support.html">Support</a></nav></header>
+
+<main>
+<div class="hero">
+  <div>
+    <span class="merke">Kommer snart til iPhone og Android</span>
+    <h1>Ok, vi <span>kjørrer</span> på.</h1>
+    <p class="ingress">Treningsappen på norsk, med en tiger som heier på deg. <b>Velg et program, logg settene og se at du blir sterkere.</b> Treningen din blir på telefonen.</p>
+    <a class="knapp" href="#slik">Se hvordan</a>
+  </div>
+  <div class="tiger">
+    <img src="bilder/tiger-heia.webp" width="760" height="830" alt="Tigeren i Kjørr med knyttneven i været">
+    <div class="boble">Klar når du er.</div>
+  </div>
+</div>
+
+<section id="slik">
+  <h2 class="seksjon-tittel">Slik funker det</h2>
+  <p class="seksjon-ingress">Du trenger ikke vite hva du skal gjøre før du starter. Det er derfor tigeren er der.</p>
+  <ol class="steg">
+    <li><h3>Svar på fire spørsmål</h3><p>Hvor du trener, hvor ofte, hvor lenge du har holdt på og hva du vil. Da får du en ukeplan som passer. Vet du hva du gjør, lager du din egen.</p></li>
+    <li><h3>Logg økta</h3><p>Det du løftet sist, står der allerede. Huk av settene, og trykk «Vis meg» hvis du lurer på hvordan en øvelse gjøres.</p></li>
+    <li><h3>Bli sterkere</h3><p>Når du er klar for mer, foreslår tigeren litt mer vekt neste gang. Du bestemmer alltid selv.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2 class="seksjon-tittel">Alt du trenger, ingenting du må</h2>
+  <p class="seksjon-ingress">Bruk det du vil. Resten ligger der til du trenger det.</p>
+  <div class="fliser">
+    <div class="flis"><h3>Programmer og egne økter</h3><p>Ferdige programmer for hjemme og på treningssenteret, eller velg kroppsdel og huk av øvelsene du vil ha.</p></div>
+    <div class="flis"><h3>Hver dag</h3><p>Noen faste øvelser hver dag, som armhevinger og situps. Huk av, og se dagene hope seg opp.</p></div>
+    <div class="flis"><h3>Hviletimer med bokseklokke</h3><p>Klokka slår når det er tid for neste sett.</p></div>
+    <div class="flis"><h3>Mål og kurve</h3><p>Velg selv hva du vil følge med på, og se om du er i rute. Bare det du har valgt, vises.</p></div>
+    <div class="flis"><h3>Vaner</h3><p>Noe du vil få til, eller noe du vil la være. Vaner kan holdes private bak telefonens egen lås.</p></div>
+    <div class="flis"><h3>Rekorder</h3><p>Hver øvelse har sin egen side med rekorder og graf, så du ser hvor langt du har kommet.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="medaljer">
+    <img src="bilder/tiger-jubel.webp" width="560" height="560" loading="lazy" alt="Tigeren blunker og spenner musklene med medalje rundt halsen">
+    <div>
+      <h2>Ni bånd. Det siste er svart.</h2>
+      <p>Første økt gir deg medaljen. Så vokser den, fra hvitt bånd til svart, økt for økt. Hvor langt kommer du?</p>
+      <ul class="baand" aria-label="Medaljebåndene, fra hvitt til svart">
+        <li style="background:#F4F0EA"></li><li style="background:#F2C230"></li><li style="background:#FF7A1A"></li><li style="background:#2E7D5B"></li><li style="background:#2F6FB5"></li><li style="background:#7A4FB0"></li><li style="background:#8A5A36"></li><li style="background:#C8372D"></li><li class="svart"></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="trygg">
+    <div>
+      <h2>Treningen din er din</h2>
+      <p>Du trenger ingen konto. Økter, vekt, mål og vaner ligger bare på telefonen din, og vi ser ingenting av det. Les mer i <a href="personvern.html">personvernerklæringen</a>.</p>
+    </div>
+    <img src="bilder/tiger-hvile.webp" width="560" height="635" loading="lazy" alt="Tigeren hviler med håndkle rundt nakken">
+  </div>
+</section>
+
+<div class="slutt">
+  <h2>Klar for <span>første økt?</span></h2>
+  <p>Kjørr kommer snart til iPhone og Android.</p>
+</div>
+</main>
+
+<footer>Kjørr er laget av John Martin Næss.<br>
+<a href="mailto:hei@kjorr.no">hei@kjorr.no</a> · <a href="personvern.html">Personvern</a> · <a href="vilkar.html">Vilkår</a> · <a href="slett-konto.html">Slett konto</a> · <a href="support.html">Support</a></footer>
+</div>
+</body>
+</html>

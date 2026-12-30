@@ -8,7 +8,7 @@ Kjørr er en treningsapp. Du planlegger økter, logger sett, følger med på må
 
 Behandlingsansvarlig er John Martin Næss. Du når oss på [hei@kjorr.no](mailto:hei@kjorr.no).
 
-Det viktigste først: **Kjørr virker uten konto. Da ligger alt bare på telefonen din, og vi ser ingenting av det.** Lager du en konto, lagrer vi bare det som trengs for å logge deg inn og vise deg for venner du legger til. Treningen din blir fortsatt på telefonen.
+Det viktigste først: **Kjørr virker uten konto. Da ligger alt bare på telefonen din, og vi ser ingenting av det.** Lager du en konto, lagrer vi det som trengs for å logge deg inn, ha venner og vise poeng på tavla. Øktene dine blir fortsatt på telefonen.
 
 ## Det som bare ligger på telefonen din
 
@@ -35,13 +35,24 @@ Kroppsvekt og mål på kroppen kan være helseopplysninger. Derfor forlater de a
 | Opplysning | Hvorfor |
 | --- | --- |
 | E-postadressen din | For å sende deg innloggingskoden. Den vises aldri for andre brukere |
-| Visningsnavnet ditt | For å vise hvem du er for venner du legger til |
+| Brukernavnet ditt | For at andre med konto skal kunne søke deg opp og legge deg til |
+| Visningsnavnet ditt | For å vise hvem du er for venner og for den som søker deg opp |
 | Profilbildet ditt, bare hvis du selv slår på «Del bildet med vennene mine» | For å vise bildet for venner du legger til |
+| Vennekoden din, og hvem du er venn med, har sendt eller fått forespørsel fra, eller har blokkert | For at du skal kunne ha venner i appen og velge hvem som ikke får kontakt |
+| Poengene dine: denne uka, forrige uke og totalt. Bare så lenge «Vær med på tavla» er på | For å vise tavla for deg og vennene dine |
 | Tekniske opplysninger om innlogging, som tidspunkt og IP-adresse | For at innloggingen skal virke og være trygg |
 
 Bildet gjøres mindre på telefonen før det sendes. Slår du delingen av, eller fjerner bildet, sletter vi det på serveren.
 
-Venner og en felles tavle kommer i en senere versjon. Før det skjer, oppdaterer vi denne erklæringen med hva som deles, og hvem som ser det.
+Poengene regnes ut på telefonen fra treningen din. Bare de tre tallene sendes til oss, ikke øktene, øvelsene eller kiloene bak dem.
+
+## Hvem ser hva
+
+- **Vennene dine** ser brukernavnet, navnet og poengene dine, og bildet hvis du deler det. Noen blir venn med deg først når en av dere har spurt og den andre har godtatt.
+- **Andre med konto** som søker deg opp, ser brukernavnet og navnet ditt.
+- **E-postadressen din** vises aldri for andre brukere.
+
+«Vær med på tavla» er på når du lager konto. Du kan slå den av når som helst, og da slettes poengene på serveren. Du kan også fjerne eller blokkere en venn. Rapporterer du noen, skjer det med en e-post til oss, og vi bruker den bare til å følge opp saken.
 
 ## Grunnlaget for behandlingen
 
@@ -66,7 +77,7 @@ Vi selger aldri opplysningene dine og deler dem ikke med noen andre, med mindre 
 
 Vi lagrer opplysningene så lenge du har konto.
 
-- **Slett kontoen i appen:** Gå til Profil og velg «Slett kontoen». Da slettes kontoen, e-postadressen, navnet og bildet på serveren med en gang. Det som ligger på telefonen, blir værende.
+- **Slett kontoen i appen:** Gå til Profil og velg «Slett kontoen». Da slettes kontoen, e-postadressen, brukernavnet, navnet, bildet, vennene og poengene på serveren med en gang. Det som ligger på telefonen, blir værende.
 - **Uten appen:** Se [siden for sletting av konto](slett-konto.html).
 - **Det som ligger på telefonen,** sletter du ved å slette det i appen eller ved å fjerne appen fra telefonen.
 - **Sikkerhetskopier hos leverandøren:** Slettede opplysninger kan finnes i sikkerhetskopier hos Supabase en kort periode før de forsvinner helt.

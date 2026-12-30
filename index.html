@@ -116,8 +116,9 @@ footer{margin-top:48px;padding:16px 0 40px;border-top:1px solid var(--kant);colo
 #stage .wrap{width:100%;flex:1;display:flex;flex-direction:column}
 #stage .hero{flex:1;padding-bottom:24px}
 #slotH1{visibility:hidden}
-#flyIco,#flyH1{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none}
-#flyIco{border-radius:22%;box-shadow:0 10px 40px rgba(255,138,31,.25)}
+#startTag,#flyH1{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none}
+#startTag{color:var(--dempet);font-weight:600;font-size:clamp(19px,2.2vw,26px)}
+#tiger{transform-origin:50% 100%}
 #flyH1{font-family:var(--font-heading);font-weight:700;text-transform:uppercase;line-height:1.04;white-space:nowrap;color:var(--tekst)}
 #flyH1 span{color:var(--aksent)}
 .hint{position:absolute;left:0;right:0;bottom:28px;text-align:center;color:var(--dempet);font-size:15px;font-weight:600}
@@ -125,13 +126,14 @@ footer{margin-top:48px;padding:16px 0 40px;border-top:1px solid var(--kant);colo
 html.static #scene{height:auto}
 html.static #stage{position:static;height:auto}
 html.static #slotH1{visibility:visible}
-html.static #flyIco,html.static #flyH1,html.static .hint{display:none}
+html.static #startTag,html.static #flyH1,html.static .hint{display:none}
 @media (max-width:860px){
   #stage .hero{grid-template-columns:1fr;gap:0;align-content:start}
   #stage .tiger{order:0;width:min(62%,300px);margin-top:8px}
   #stage .hero h1{margin:12px 0 12px}
   #stage .ingress{font-size:18px;margin-bottom:16px}
-  .boble{right:-12%}
+  .boble{left:-38%;right:auto;top:14%}
+  .boble::after{left:auto;right:22px}
 }
 @media (max-width:860px) and (max-height:760px){#stage .tiger{width:min(48%,240px)}}
 </style>
@@ -155,8 +157,8 @@ html.static #flyIco,html.static #flyH1,html.static .hint{display:none}
   </div>
 </div>
 </div>
-<img id="flyIco" src="apple-touch-icon.png" alt="">
 <div id="flyH1" aria-hidden="true">Ok, <span>kjørr!</span></div>
+<div id="startTag" aria-hidden="true">Neste nivå starter med neste økt.</div>
 <div class="hint" id="hint">Bla ned ↓</div>
 </div></div>
 <div class="wrap">
@@ -221,8 +223,10 @@ html.static #flyIco,html.static #flyH1,html.static .hint{display:none}
 (function(){
  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduce){document.documentElement.classList.add('static');return;}
+ // Startbildet er som delingsbildet: stor overskrift og kort linje til venstre, stor tiger til høyre.
+ // Når man scroller, krymper overskriften på plass, teksten og knappen toner inn, og tigeren krymper litt.
  var $=function(id){return document.getElementById(id)};
- var scene=$('scene'),stage=$('stage'),ico=$('ico'),slot=$('slotH1'),flyIco=$('flyIco'),flyH1=$('flyH1'),tiger=$('tiger'),boble=$('boble'),hint=$('hint'),brand=document.querySelector('header .name');
+ var scene=$('scene'),stage=$('stage'),slot=$('slotH1'),flyH1=$('flyH1'),tag=$('startTag'),tiger=$('tiger'),boble=$('boble'),hint=$('hint');
  var fades=[].slice.call(document.querySelectorAll('#stage .fade'));
  var e={},total=1,sceneTop=0,pending=false;
  function lerp(a,b,t){return a+(b-a)*t}
@@ -230,35 +234,32 @@ html.static #flyIco,html.static #flyH1,html.static .hint{display:none}
  function clamp(x){return x<0?0:x>1?1:x}
  function rel(el){var r=el.getBoundingClientRect(),c=stage.getBoundingClientRect();return{x:r.left-c.left,y:r.top-c.top,w:r.width,h:r.height}}
  function measure(){
-  flyIco.style.transform=flyH1.style.transform='none';
-  var vw=stage.offsetWidth,sh=stage.offsetHeight,vh=Math.min(sh,window.innerHeight);
+  flyH1.style.transform=tag.style.transform=tiger.style.transform='none';
+  var vw=stage.offsetWidth,sh=stage.offsetHeight,vh=Math.min(sh,window.innerHeight),wide=vw>860;
   sceneTop=scene.getBoundingClientRect().top+window.scrollY;total=Math.max(1,scene.offsetHeight-sh);
-  e.ico=rel(ico);e.h1=rel(slot);
+  e.h1=rel(slot);var tr=rel(tiger);
   var fs=parseFloat(getComputedStyle(slot).fontSize);
-  var s=Math.min(vw*0.36,vh*0.26,200);e.s=s;flyIco.style.width=flyIco.style.height=s+'px';
   flyH1.style.fontSize=fs+'px';var w1=flyH1.offsetWidth;
-  var hs=Math.min(1.6,(vw*0.88)/w1);e.hs=hs;flyH1.style.fontSize=(fs*hs)+'px';
-  var W=flyH1.offsetWidth,H=flyH1.offsetHeight,blk=s+24+H;
-  var top=Math.max(72,(vh-blk)*0.46);
-  e.icoStart={x:(vw-s)/2,y:top};e.h1Start={x:(vw-W)/2,y:top+s+24};
+  var room=wide?(tr.x-e.h1.x-24):(vw-2*e.h1.x);
+  var hs=Math.max(1,Math.min(1.7,room/w1));e.hs=hs;flyH1.style.fontSize=(fs*hs)+'px';
+  var H=flyH1.offsetHeight,th=tag.offsetHeight,blk=H+14+th;
+  var y=wide?Math.max(90,(vh-blk)*0.48):e.h1.y;
+  e.h1Start={x:e.h1.x,y:y};e.tagStart={x:e.h1.x,y:y+H+14};var ing=document.querySelector('#stage .ingress');ing.style.transform='none';e.tagEnd={x:e.h1.x,y:rel(ing).y};
+  e.tk=wide?Math.min(1.18,(vh-24)/tr.h*1.0):1;
   hint.style.bottom=(sh-vh+28)+'px';
   update();
  }
  function update(){
   pending=false;
   var p=clamp((window.scrollY-sceneTop)/total),a=ease(Math.min(1,p/0.7));
-  var k=lerp(1,e.ico.w/e.s,a);
-  flyIco.style.transform='translate3d('+lerp(e.icoStart.x,e.ico.x,a)+'px,'+lerp(e.icoStart.y,e.ico.y,a)+'px,0) scale('+k+')';
-  flyIco.style.borderRadius=lerp(22,25,a)+'%';
   flyH1.style.transform='translate3d('+lerp(e.h1Start.x,e.h1.x,a)+'px,'+lerp(e.h1Start.y,e.h1.y,a)+'px,0) scale('+lerp(1,1/e.hs,a)+')';
-  var done=a>=1;ico.style.opacity=done?1:0;flyIco.style.visibility=done?'hidden':'visible';
-  slot.style.visibility=done?'visible':'hidden';flyH1.style.visibility=done?'hidden':'visible';
-  var b=clamp((p-0.62)/0.3);
+  tag.style.transform='translate3d('+e.tagStart.x+'px,'+lerp(e.tagStart.y,e.tagEnd.y,a)+'px,0)';
+  tag.style.opacity=1-clamp((p-0.5)/0.2);
+  var done=a>=1;slot.style.visibility=done?'visible':'hidden';flyH1.style.visibility=done?'hidden':'visible';
+  var b=clamp((p-0.55)/0.25);
   fades.forEach(function(f){f.style.opacity=b;f.style.transform='translate3d(0,'+lerp(16,0,b)+'px,0)'});
-  var c=ease(clamp((p-0.25)/0.6));
-  tiger.style.opacity=clamp(c*1.6);tiger.style.transform='translate3d(0,'+lerp(40,0,c)+'%,0)';
+  tiger.style.transform='scale('+lerp(e.tk,1,a)+')';
   boble.style.opacity=clamp((p-0.85)/0.15);
-  brand.style.opacity=clamp((p-0.75)/0.25);
   hint.style.opacity=1-Math.min(1,p*5);
  }
  function onScroll(){if(!pending){pending=true;requestAnimationFrame(update)}}

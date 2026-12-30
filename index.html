@@ -109,26 +109,58 @@ footer{margin-top:48px;padding:16px 0 40px;border-top:1px solid var(--kant);colo
   .trygg img{display:none}
 }
 @media (min-width:861px) and (max-width:1000px){.fliser{grid-template-columns:repeat(2,1fr)}}
+
+/* Startbildet: ikon og overskrift midt på, flyr på plass når man scroller (som mittansvar.app) */
+#scene{position:relative;height:190vh}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column}
+#stage .wrap{width:100%;flex:1;display:flex;flex-direction:column}
+#stage .hero{flex:1;padding-bottom:24px}
+#slotH1{visibility:hidden}
+#flyIco,#flyH1{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;pointer-events:none}
+#flyIco{border-radius:22%;box-shadow:0 10px 40px rgba(255,138,31,.25)}
+#flyH1{font-family:var(--font-heading);font-weight:700;text-transform:uppercase;line-height:1.04;white-space:nowrap;color:var(--tekst)}
+#flyH1 span{color:var(--aksent)}
+.hint{position:absolute;left:0;right:0;bottom:28px;text-align:center;color:var(--dempet);font-size:15px;font-weight:600}
+#stage header .name{display:inline-block}
+html.static #scene{height:auto}
+html.static #stage{position:static;height:auto}
+html.static #slotH1{visibility:visible}
+html.static #flyIco,html.static #flyH1,html.static .hint{display:none}
+@media (max-width:860px){
+  #stage .hero{grid-template-columns:1fr;gap:0;align-content:start}
+  #stage .tiger{order:0;width:min(62%,300px);margin-top:8px}
+  #stage .hero h1{margin:12px 0 12px}
+  #stage .ingress{font-size:18px;margin-bottom:16px}
+  .boble{right:-12%}
+}
+@media (max-width:860px) and (max-height:760px){#stage .tiger{width:min(48%,240px)}}
 </style>
 </head>
 <body>
+<div id="scene"><div id="stage">
 <div class="wrap">
-<header><a class="brand" href="./"><img src="icon.png" alt="">Kjørr</a>
+<header><a class="brand" href="./"><img id="ico" src="icon.png" alt=""><span class="name">Kjørr</span></a>
 <nav><a href="personvern.html">Personvern</a><a href="support.html">Support</a></nav></header>
 
-<main>
 <div class="hero">
   <div>
-    <span class="merke">Kommer snart til iPhone og Android</span>
-    <h1>Ok, <span>kjørr!</span></h1>
-    <p class="ingress"><b>Neste nivå starter med neste økt.</b> Følg planen, logg settene og bygg vaner som varer. Se at du blir sterkere, uke for uke.</p>
-    <a class="knapp" href="#slik">Se hvordan</a>
+    <span class="merke fade">Kommer snart til iPhone og Android</span>
+    <h1 id="slotH1">Ok, <span>kjørr!</span></h1>
+    <p class="ingress fade"><b>Neste nivå starter med neste økt.</b> Følg planen, logg settene og bygg vaner som varer. Se at du blir sterkere, uke for uke.</p>
+    <a class="knapp fade" href="#slik">Se hvordan</a>
   </div>
-  <div class="tiger">
+  <div class="tiger" id="tiger">
     <img src="bilder/tiger-heia.webp" width="760" height="830" alt="Tigeren i Kjørr med knyttneven i været">
-    <div class="boble">Klar når du er.</div>
+    <div class="boble" id="boble">Klar når du er.</div>
   </div>
 </div>
+</div>
+<img id="flyIco" src="apple-touch-icon.png" alt="">
+<div id="flyH1" aria-hidden="true">Ok, <span>kjørr!</span></div>
+<div class="hint" id="hint">Bla ned ↓</div>
+</div></div>
+<div class="wrap">
+<main>
 
 <section id="slik">
   <h2 class="seksjon-tittel">Slik funker det</h2>
@@ -185,5 +217,57 @@ footer{margin-top:48px;padding:16px 0 40px;border-top:1px solid var(--kant);colo
 <footer>Kjørr er laget av John Martin Næss.<br>
 <a href="mailto:hei@kjorr.no">hei@kjorr.no</a> · <a href="personvern.html">Personvern</a> · <a href="vilkar.html">Vilkår</a> · <a href="slett-konto.html">Slett konto</a> · <a href="support.html">Support</a></footer>
 </div>
+<script>
+(function(){
+ var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){document.documentElement.classList.add('static');return;}
+ var $=function(id){return document.getElementById(id)};
+ var scene=$('scene'),stage=$('stage'),ico=$('ico'),slot=$('slotH1'),flyIco=$('flyIco'),flyH1=$('flyH1'),tiger=$('tiger'),boble=$('boble'),hint=$('hint'),brand=document.querySelector('header .name');
+ var fades=[].slice.call(document.querySelectorAll('#stage .fade'));
+ var e={},total=1,sceneTop=0,pending=false;
+ function lerp(a,b,t){return a+(b-a)*t}
+ function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+ function clamp(x){return x<0?0:x>1?1:x}
+ function rel(el){var r=el.getBoundingClientRect(),c=stage.getBoundingClientRect();return{x:r.left-c.left,y:r.top-c.top,w:r.width,h:r.height}}
+ function measure(){
+  flyIco.style.transform=flyH1.style.transform='none';
+  var vw=stage.offsetWidth,sh=stage.offsetHeight,vh=Math.min(sh,window.innerHeight);
+  sceneTop=scene.getBoundingClientRect().top+window.scrollY;total=Math.max(1,scene.offsetHeight-sh);
+  e.ico=rel(ico);e.h1=rel(slot);
+  var fs=parseFloat(getComputedStyle(slot).fontSize);
+  var s=Math.min(vw*0.36,vh*0.26,200);e.s=s;flyIco.style.width=flyIco.style.height=s+'px';
+  flyH1.style.fontSize=fs+'px';var w1=flyH1.offsetWidth;
+  var hs=Math.min(1.6,(vw*0.88)/w1);e.hs=hs;flyH1.style.fontSize=(fs*hs)+'px';
+  var W=flyH1.offsetWidth,H=flyH1.offsetHeight,blk=s+24+H;
+  var top=Math.max(72,(vh-blk)*0.46);
+  e.icoStart={x:(vw-s)/2,y:top};e.h1Start={x:(vw-W)/2,y:top+s+24};
+  hint.style.bottom=(sh-vh+28)+'px';
+  update();
+ }
+ function update(){
+  pending=false;
+  var p=clamp((window.scrollY-sceneTop)/total),a=ease(Math.min(1,p/0.7));
+  var k=lerp(1,e.ico.w/e.s,a);
+  flyIco.style.transform='translate3d('+lerp(e.icoStart.x,e.ico.x,a)+'px,'+lerp(e.icoStart.y,e.ico.y,a)+'px,0) scale('+k+')';
+  flyIco.style.borderRadius=lerp(22,25,a)+'%';
+  flyH1.style.transform='translate3d('+lerp(e.h1Start.x,e.h1.x,a)+'px,'+lerp(e.h1Start.y,e.h1.y,a)+'px,0) scale('+lerp(1,1/e.hs,a)+')';
+  var done=a>=1;ico.style.opacity=done?1:0;flyIco.style.visibility=done?'hidden':'visible';
+  slot.style.visibility=done?'visible':'hidden';flyH1.style.visibility=done?'hidden':'visible';
+  var b=clamp((p-0.62)/0.3);
+  fades.forEach(function(f){f.style.opacity=b;f.style.transform='translate3d(0,'+lerp(16,0,b)+'px,0)'});
+  var c=ease(clamp((p-0.25)/0.6));
+  tiger.style.opacity=clamp(c*1.6);tiger.style.transform='translate3d(0,'+lerp(40,0,c)+'%,0)';
+  boble.style.opacity=clamp((p-0.85)/0.15);
+  brand.style.opacity=clamp((p-0.75)/0.25);
+  hint.style.opacity=1-Math.min(1,p*5);
+ }
+ function onScroll(){if(!pending){pending=true;requestAnimationFrame(update)}}
+ var lw=window.innerWidth,lh=window.innerHeight;
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',function(){if(window.innerWidth!==lw||Math.abs(window.innerHeight-lh)>120){lw=window.innerWidth;lh=window.innerHeight;measure()}});
+ if(document.fonts&&document.fonts.load)document.fonts.load('700 50px "Barlow Condensed"').then(measure,function(){});
+ measure();
+})();
+</script>
 </body>
 </html>

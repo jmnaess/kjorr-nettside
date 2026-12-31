@@ -1,6 +1,6 @@
 # Personvernerklæring
 
-Sist oppdatert: 30. desember 2026
+Sist oppdatert: 31. desember 2026
 
 ## Om denne erklæringen
 
@@ -38,21 +38,22 @@ Kroppsvekt og mål på kroppen kan være helseopplysninger. Derfor forlater de a
 | Brukernavnet ditt | For at andre med konto skal kunne søke deg opp og legge deg til |
 | Visningsnavnet ditt | For å vise hvem du er for venner og for den som søker deg opp |
 | Profilbildet ditt, bare hvis du selv slår på «Del bildet med vennene mine» | For å vise bildet for venner du legger til |
-| Vennekoden din, og hvem du er venn med, har sendt eller fått forespørsel fra, eller har blokkert | For at du skal kunne ha venner i appen og velge hvem som ikke får kontakt |
-| Poengene dine: denne uka, forrige uke og totalt. Bare så lenge «Vær med på tavla» er på | For å vise tavla for deg og vennene dine |
+| Vennekoden din, og hvem du er venn med, har sendt eller fått forespørsel fra, eller har blokkert, med tidspunkt | For at du skal kunne ha venner i appen og velge hvem som ikke får kontakt |
+| Poengene dine, når du er med på tavla: poeng denne uka, forrige uke og totalt | For å vise tavla for deg og vennene dine |
+| Hvor mange søk du gjør etter andre | For å stoppe misbruk |
 | Tekniske opplysninger om innlogging, som tidspunkt og IP-adresse | For at innloggingen skal virke og være trygg |
 
 Bildet gjøres mindre på telefonen før det sendes. Slår du delingen av, eller fjerner bildet, sletter vi det på serveren.
 
-Poengene regnes ut på telefonen fra treningen din. Bare de tre tallene sendes til oss, ikke øktene, øvelsene eller kiloene bak dem.
+Poengene regnes ut på telefonen fra treningen din. Bare de tre tallene sendes til oss, ikke øktene, øvelsene eller kiloene bak dem. Poeng fra eldre uker slettes automatisk.
 
 ## Hvem ser hva
 
 - **Vennene dine** ser brukernavnet, navnet og poengene dine, og bildet hvis du deler det. Noen blir venn med deg først når en av dere har spurt og den andre har godtatt.
-- **Andre med konto** som søker deg opp, ser brukernavnet og navnet ditt.
+- **Andre med konto** som søker deg opp eller har vennekoden din, ser brukernavnet og navnet ditt.
 - **E-postadressen din** vises aldri for andre brukere.
 
-«Vær med på tavla» er på når du lager konto. Du kan slå den av når som helst, og da slettes poengene på serveren. Du kan også fjerne eller blokkere en venn. Rapporterer du noen, skjer det med en e-post til oss, og vi bruker den bare til å følge opp saken.
+**Tavla er et valg.** Vi spør deg første gang du sender eller godtar en venneforespørsel, og du er ikke med før du svarer ja. Slår du av «Vær med på tavla» senere, slettes poengene på serveren. Du kan også fjerne eller blokkere en venn. Rapporterer du noen, skjer det med en e-post til oss, og vi bruker den bare til å følge opp saken.
 
 ## Grunnlaget for behandlingen
 

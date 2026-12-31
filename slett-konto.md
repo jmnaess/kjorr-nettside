@@ -1,6 +1,6 @@
 # Slett konto og opplysninger
 
-Sist oppdatert: 30. desember 2026
+Sist oppdatert: 31. desember 2026
 
 Denne siden gjelder appen **Kjørr** fra **John Martin Næss**.
 

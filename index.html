@@ -80,9 +80,12 @@ section{padding:56px 0 8px}
 .medaljer img{width:260px;align-self:end}
 .medaljer h2{font-size:clamp(32px,4.5vw,44px);text-transform:uppercase;line-height:1.08;margin-bottom:10px}
 .medaljer p{color:var(--dempet);margin:0 0 18px;max-width:30em}
-.baand{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;padding:0;list-style:none}
-.baand li{width:34px;height:48px;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);border-radius:3px 3px 0 0}
-.baand li.svart{background:#1A1614;box-shadow:inset 0 0 0 2px #5A4E44}
+.baand{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px;padding:0;list-style:none}
+.baand li{position:relative;width:38px;height:62px}
+.baand li::before{content:"";position:absolute;left:7px;top:0;width:24px;height:36px;background:var(--b);clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%)}
+.baand li::after{content:"";position:absolute;left:3px;bottom:0;width:32px;height:32px;border-radius:50%;background:var(--gull);box-shadow:inset 0 0 0 3px #B98600;display:grid;place-items:center;font-family:var(--font-heading);font-weight:700;font-size:18px}
+.baand li.laast::after{content:"?";background:var(--kortDempet);box-shadow:inset 0 0 0 2px #5A4E44;color:var(--dempet)}
+.baand li.svart::before{box-shadow:inset 0 0 0 2px #7A6A5A}
 
 /* Personvern-kort */
 .trygg{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border:1px solid var(--kant);border-radius:14px;padding:28px}
@@ -108,6 +111,8 @@ footer{margin-top:48px;padding:16px 0 40px;border-top:1px solid var(--kant);colo
   .trygg{grid-template-columns:1fr}
   .trygg img{display:none}
 }
+@media (max-width:480px){.baand{gap:0;flex-wrap:nowrap;justify-content:space-between}.baand li{zoom:.8}}
+@media (max-width:360px){.baand li{zoom:.64}}
 @media (min-width:861px) and (max-width:1000px){.fliser{grid-template-columns:repeat(2,1fr)}}
 
 /* Startbildet: ikon og overskrift midt på, flyr på plass når man scroller (som mittansvar.app) */
@@ -165,24 +170,24 @@ html.static #startTag,html.static #flyH1,html.static .hint{display:none}
 
 <section id="slik">
   <h2 class="seksjon-tittel">Slik funker det</h2>
-  <p class="seksjon-ingress">Du trenger ikke vite hva du skal gjøre før du starter. Kjørr legger planen.</p>
+  <p class="seksjon-ingress">Du møter opp. Kjørr har planen klar.</p>
   <ol class="steg">
-    <li><h3>Svar på fire spørsmål</h3><p>Hvor du trener, hvor ofte, hvor lenge du har holdt på og hva du vil. Da får du en ukeplan som passer. Vet du hva du gjør, lager du din egen.</p></li>
-    <li><h3>Logg økta</h3><p>Det du løftet sist, står der allerede. Huk av settene, og trykk «Vis meg» hvis du lurer på hvordan en øvelse gjøres.</p></li>
-    <li><h3>Bli sterkere</h3><p>Når du er klar for mer, foreslår tigeren litt mer vekt neste gang. Du bestemmer alltid selv.</p></li>
+    <li><h3>Svar på fire spørsmål</h3><p>Hvor du trener, hvor ofte, hvor lenge du har holdt på og hva du vil. Så er uka di klar. Vet du hva du gjør, lager du din egen.</p></li>
+    <li><h3>Logg økta</h3><p>Det du løftet sist, står der allerede. Huk av settet, så teller Kjørr ned pausen. Usikker på en øvelse? Trykk «Vis meg».</p></li>
+    <li><h3>Bli sterkere</h3><p>Når vekta blir for lett, får du forslag om å øke neste gang. Slik kommer du deg videre.</p></li>
   </ol>
 </section>
 
 <section>
-  <h2 class="seksjon-tittel">Alt du trenger, ingenting du må</h2>
-  <p class="seksjon-ingress">Bruk det du vil. Resten ligger der til du trenger det.</p>
+  <h2 class="seksjon-tittel">Sterkere enn forrige uke</h2>
+  <p class="seksjon-ingress">Flere kilo på stanga. Vaner som sitter. Mål du faktisk når.</p>
   <div class="fliser">
-    <div class="flis"><h3>Programmer og egne økter</h3><p>Ferdige programmer for hjemme og på treningssenteret, eller velg kroppsdel og huk av øvelsene du vil ha.</p></div>
-    <div class="flis"><h3>Hver dag</h3><p>Noen faste øvelser hver dag, som armhevinger og situps. Huk av, og se dagene hope seg opp.</p></div>
-    <div class="flis"><h3>Hviletimer med bokseklokke</h3><p>Klokka slår når det er tid for neste sett.</p></div>
-    <div class="flis"><h3>Mål og kurve</h3><p>Velg selv hva du vil følge med på, og se om du er i rute. Bare det du har valgt, vises.</p></div>
-    <div class="flis"><h3>Vaner</h3><p>Noe du vil få til, eller noe du vil la være. Vaner kan holdes private bak telefonens egen lås.</p></div>
-    <div class="flis"><h3>Rekorder</h3><p>Hver øvelse har sin egen side med rekorder og graf, så du ser hvor langt du har kommet.</p></div>
+    <div class="flis"><h3>Slutt å lure på hva du skal trene</h3><p>Følg et ferdig program, hjemme eller på senteret. Eller sett sammen dine egne økter.</p></div>
+    <div class="flis"><h3>Slå deg selv</h3><p>Se hva du løfter nå, og hva du løftet da du startet. Så slår du det.</p></div>
+    <div class="flis"><h3>Slå vennene dine</h3><p>Legg til venner, samle poeng og se hvem som ligger øverst denne uka.</p></div>
+    <div class="flis"><h3>Nå målene dine</h3><p>Sett et mål for vekta, styrken eller kroppen. Kurven viser om du er i rute eller må gi mer gass.</p></div>
+    <div class="flis"><h3>Kutt det som holder deg igjen</h3><p>Snusen. Energidrikken. Skjermen i senga. Kryss av dag for dag, og se om du holder det du lovet deg selv.</p></div>
+    <div class="flis"><h3>Få det gjort hver dag</h3><p>Armhevinger, situps eller det du vil bli bedre på. Huk av, og kom tilbake i morgen.</p></div>
   </div>
 </section>
 
@@ -192,8 +197,8 @@ html.static #startTag,html.static #flyH1,html.static .hint{display:none}
     <div>
       <h2>Ni bånd. Det siste er svart.</h2>
       <p>Første økt gir deg medaljen. Så vokser den, fra hvitt bånd til svart, økt for økt. Hvor langt kommer du?</p>
-      <ul class="baand" aria-label="Medaljebåndene, fra hvitt til svart">
-        <li style="background:#F4F0EA"></li><li style="background:#F2C230"></li><li style="background:#FF7A1A"></li><li style="background:#2E7D5B"></li><li style="background:#2F6FB5"></li><li style="background:#7A4FB0"></li><li style="background:#8A5A36"></li><li style="background:#C8372D"></li><li class="svart"></li>
+      <ul class="baand" role="img" aria-label="Ni medaljer. De tre første har hvitt, gult og oransje bånd, fem er låst, og den siste har svart bånd.">
+        <li style="--b:#F4F0EA"></li><li style="--b:#F2C230"></li><li style="--b:#FF7A1A"></li><li class="laast" style="--b:#3A3028"></li><li class="laast" style="--b:#3A3028"></li><li class="laast" style="--b:#3A3028"></li><li class="laast" style="--b:#3A3028"></li><li class="laast" style="--b:#3A3028"></li><li class="svart" style="--b:#0A0908"></li>
       </ul>
     </div>
   </div>
@@ -203,7 +208,7 @@ html.static #startTag,html.static #flyH1,html.static .hint{display:none}
   <div class="trygg">
     <div>
       <h2>Treningen din er din</h2>
-      <p>Du trenger ingen konto. Økter, vekt, mål og vaner ligger bare på telefonen din, og vi ser ingenting av det. Les mer i <a href="personvern.html">personvernerklæringen</a>.</p>
+      <p>Øktene, vekta, målene og vanene dine ligger på telefonen, ikke hos oss. Du trenger ikke konto for å bruke appen. Les mer i <a href="personvern.html">personvernerklæringen</a>.</p>
     </div>
     <img src="bilder/tiger-hvile.webp" width="560" height="635" loading="lazy" alt="Tigeren hviler med håndkle rundt nakken">
   </div>

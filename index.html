@@ -80,9 +80,12 @@ section{padding:56px 0 8px}
 .medaljer img{width:260px;align-self:end}
 .medaljer h2{font-size:clamp(32px,4.5vw,44px);text-transform:uppercase;line-height:1.08;margin-bottom:10px}
 .medaljer p{color:var(--dempet);margin:0 0 18px;max-width:30em}
-.baand{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;padding:0;list-style:none}
-.baand li{width:34px;height:48px;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);border-radius:3px 3px 0 0}
-.baand li.svart{background:#1A1614;box-shadow:inset 0 0 0 2px #5A4E44}
+.baand{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px;padding:0;list-style:none}
+.baand li{position:relative;width:38px;height:62px}
+.baand li::before{content:"";position:absolute;left:7px;top:0;width:24px;height:36px;background:var(--b);clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%)}
+.baand li::after{content:"";position:absolute;left:3px;bottom:0;width:32px;height:32px;border-radius:50%;background:var(--gull);box-shadow:inset 0 0 0 3px #B98600;display:grid;place-items:center;font-family:var(--font-heading);font-weight:700;font-size:18px}
+.baand li.laast::after{content:"?";background:var(--kortDempet);box-shadow:inset 0 0 0 2px #5A4E44;color:var(--dempet)}
+.baand li.svart::before{box-shadow:inset 0 0 0 2px #7A6A5A}
 
 /* Personvern-kort */
 .trygg{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border:1px solid var(--kant);border-radius:14px;padding:28px}
@@ -108,6 +111,8 @@ footer{margin-top:48px;padding:16px 0 40px;border-top:1px solid var(--kant);colo
   .trygg{grid-template-columns:1fr}
   .trygg img{display:none}
 }
+@media (max-width:480px){.baand{gap:0;flex-wrap:nowrap;justify-content:space-between}.baand li{zoom:.8}}
+@media (max-width:360px){.baand li{zoom:.64}}
 @media (min-width:861px) and (max-width:1000px){.fliser{grid-template-columns:repeat(2,1fr)}}
 
 /* Startbildet: ikon og overskrift midt på, flyr på plass når man scroller (som mittansvar.app) */
@@ -192,8 +197,8 @@ html.static #startTag,html.static #flyH1,html.static .hint{display:none}
     <div>
       <h2>Ni bånd. Det siste er svart.</h2>
       <p>Første økt gir deg medaljen. Så vokser den, fra hvitt bånd til svart, økt for økt. Hvor langt kommer du?</p>
-      <ul class="baand" aria-label="Medaljebåndene, fra hvitt til svart">
-        <li style="background:#F4F0EA"></li><li style="background:#F2C230"></li><li style="background:#FF7A1A"></li><li style="background:#2E7D5B"></li><li style="background:#2F6FB5"></li><li style="background:#7A4FB0"></li><li style="background:#8A5A36"></li><li style="background:#C8372D"></li><li class="svart"></li>
+      <ul class="baand" role="img" aria-label="Ni medaljer. De tre første har hvitt, gult og oransje bånd, fem er låst, og den siste har svart bånd.">
+        <li style="--b:#F4F0EA"></li><li style="--b:#F2C230"></li><li style="--b:#FF7A1A"></li><li class="laast" style="--b:#3A3028"></li><li class="laast" style="--b:#3A3028"></li><li class="laast" style="--b:#3A3028"></li><li class="laast" style="--b:#3A3028"></li><li class="laast" style="--b:#3A3028"></li><li class="svart" style="--b:#0A0908"></li>
       </ul>
     </div>
   </div>
